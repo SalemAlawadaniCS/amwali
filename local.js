@@ -10,7 +10,8 @@ const col={doc:id=>({set:async v=>change(d=>{d[id]=v}),update:async v=>change(d=
 addEventListener('storage',e=>e.key==KEY&&fire());
 window.claude={use:async n=>{if(n=='db'){read();return{collection:()=>col}}return n=='user'?{id:async()=>'me'}:null}};
 navigator.storage?.persist?.().catch(()=>{});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* an update downloads in the background; once ready, reload into it unless something is being typed */
+if('serviceWorker' in navigator){const old=navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{const q=document.getElementById('quick'),g=document.getElementById('dlg');if(old&&!q?.value&&!g?.open)location.reload()})}
 const at=()=>+localStorage.getItem(BK)||0,days=t=>Math.floor((Date.now()-t)/864e5);
 const last=()=>at()?'آخر نسخة احتياطية: '+(days(at())?'قبل '+days(at())+' يوم':'اليوم'):'ما حفظت نسخة احتياطية للحين. لو ضاع الجوال أو حذفت التطبيق تضيع بياناتك.';
 const due=()=>{const t=at()||+localStorage.getItem(BK+'-0');return t&&days(t)>=(at()?30:7)};
