@@ -36,4 +36,7 @@ function restore(done){
  $('rno').onclick=()=>g.close();
  $('rok').onclick=async()=>{try{const fl=$('rf').files[0],o=check(fl?await fl.text():$('rt').value);localStorage.setItem(KEY,JSON.stringify(o));localStorage.setItem(BK+'-0',Date.now());g.close();fire();done('رجعت بياناتك')}catch(e){$('re').textContent='هذي مو نسخة صالحة من أموالي. بياناتك الحالية ما تغيرت.'}};
 }
-return{backup,restore,last,due}})();
+/* start over: everything the app keeps on this phone goes; what it returns puts it all back, for as long as the app stays open */
+function wipe(){const o={};for(const k of Object.keys(localStorage))if(k.startsWith('amwali-')){o[k]=localStorage.getItem(k);localStorage.removeItem(k)}
+ fire();return()=>{for(const k of Object.keys(localStorage))if(k.startsWith('amwali-'))localStorage.removeItem(k);for(const k in o)localStorage.setItem(k,o[k]);fire()}}
+return{backup,restore,last,due,wipe}})();
