@@ -5,7 +5,7 @@ let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e
 const A={share:'M12 15V3.500M8 7l4-3.500L16 7M7 10.500H5.500V20.500h13V10.500H17',more:'M6 12h.01M12 12h.01M18 12h.01',add:'M5 4.500h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1zM12 8.500v7M8.500 12h7',ok:'M5 12l5 5 9-10',link:'M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-6-6L11.500 7M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 6 6L12.500 17'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${A[n]}"/></svg>`;
 const li=(i,t,s='')=>`<li><span class="in-i">${ic(i)}</span><div><b>${t}</b>${s?`<span class="sub">${s}</span>`:''}</div></li>`;
-const URLS='https://salemalawadanics.github.io/amwali/';
+const URLS='https://salemalawadanics.github.io/amwali/?v=2';
 const steps=k=>k=='inapp'?`<ol>${li('link','انسخ الرابط','هذا المتصفح ما يقدر يثبت التطبيق.')}${li('share',ios?'افتح Safari والصق الرابط':'افتح Chrome والصق الرابط','وبتطلع لك خطوات التثبيت.')}</ol><button class="pri" id="in-cp">انسخ الرابط</button>`
 :k=='ios'?`<ol>${li('share','اضغط زر المشاركة','إذا ما شفته تحت، اضغط زر النقاط الثلاث أول.')}${li('add','اختر «إضافة إلى الشاشة الرئيسية»','انزل في القائمة لين تشوفه. وخل خيار فتحه كتطبيق شغال.')}${li('ok','اضغط «إضافة»','وافتح أموالي من شاشة جوالك.')}</ol>`
 :k=='droid'?`<button class="pri" id="in-go" ${ask?'':'hidden'}>ثبّت التطبيق</button><ol>${li('more','افتح قائمة Chrome','النقاط الثلاث فوق.')}${li('add','اختر «إضافة إلى الشاشة الرئيسية»','ممكن تلقاه باسم «تثبيت التطبيق».')}${li('ok','وافق، وافتح أموالي من شاشة جوالك')}</ol>`
